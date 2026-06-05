@@ -1,8 +1,19 @@
 # Unicode Emoji Steganography Demo
 
-A small browser-based proof of concept that hides UTF-8 text inside emoji by encoding binary data as invisible Unicode tag characters.
+A browser-based proof of concept demonstrating how UTF-8 text can be hidden inside emoji using invisible Unicode tag characters.
 
-The project includes an encoder, decoder, payload inspector and optional AES-GCM encryption using the browser Web Crypto API.
+## Features
+
+- Emoji-based hidden payloads
+- UTF-8 encoding support
+- AES-GCM encryption
+- Payload inspection
+- Browser-only implementation
+- No server required
+
+## Demo
+
+https://labs.speler29.nl/stego
 
 ## Why
 
