@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unicode Emoji Steganography Demo</title>
+  <meta name="description" content="A small browser-based demo that hides UTF-8 text inside emoji using invisible Unicode tag characters, with optional AES-GCM encryption.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Unicode / Steganography / Browser demo</p>
+      <h1>Emoji Steganography</h1>
+      <p class="intro">Hide a UTF-8 message inside an emoji using invisible Unicode tag characters. Optional AES-GCM encryption is available for educational use.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="encode-title">
+      <div class="panel-header">
+        <h2 id="encode-title">Encode</h2>
+        <span class="badge">message → emoji</span>
+      </div>
+
+      <label class="field">
+        <span>Secret message</span>
+        <textarea id="secretInput" rows="5" placeholder="Type a message to hide..." spellcheck="false"></textarea>
+      </label>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Carrier emoji</span>
+          <select id="carrierEmoji">
+            <option value="🐱">🐱 Cat</option>
+            <option value="👋">👋 Wave</option>
+            <option value="😀">😀 Smile</option>
+            <option value="🎮">🎮 Game</option>
+            <option value="☕">☕ Coffee</option>
+            <option value="👍">👍 Thumb</option>
+            <option value="🧠">🧠 Brain</option>
+            <option value="🛠️">🛠️ Tools</option>
+          </select>
+        </label>
+
+        <label class="field checkbox-field">
+          <input id="encryptToggle" type="checkbox">
+          <span>Encrypt payload</span>
+        </label>
+      </div>
+
+      <label class="field hidden" id="encryptionKeyWrap">
+        <span>Encryption key</span>
+        <input id="encryptionKey" type="password" placeholder="Required when encryption is enabled" autocomplete="new-password">
+      </label>
+
+      <div class="actions">
+        <button id="encodeButton" class="button primary" type="button">Generate emoji</button>
+        <button id="copyButton" class="button ghost" type="button">Copy output</button>
+        <button id="loadDemoButton" class="button ghost" type="button">Load demo</button>
+        <button id="clearEncodeButton" class="button ghost" type="button">Clear</button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div id="emojiOutput" class="emoji-output">—</div>
+      </div>
+
+      <dl class="stats" id="encodeStats">
+        <div><dt>Payload</dt><dd>0 bytes</dd></div>
+        <div><dt>Hidden tags</dt><dd>0</dd></div>
+        <div><dt>Encrypted</dt><dd>No</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="decode-title">
+      <div class="panel-header">
+        <h2 id="decode-title">Decode</h2>
+        <span class="badge">emoji → message</span>
+      </div>
+
+      <label class="field">
+        <span>Emoji or text containing hidden tags</span>
+        <textarea id="payloadInput" rows="4" placeholder="Paste the carrier emoji here..." spellcheck="false"></textarea>
+      </label>
+
+      <label class="field hidden" id="decryptionKeyWrap">
+        <span>Decryption key</span>
+        <input id="decryptionKey" type="password" placeholder="Required for encrypted payloads" autocomplete="current-password">
+      </label>
+
+      <div class="actions">
+        <button id="inspectButton" class="button ghost" type="button">Inspect</button>
+        <button id="decodeButton" class="button primary" type="button">Decode</button>
+        <button id="clearDecodeButton" class="button ghost" type="button">Clear</button>
+      </div>
+
+      <label class="field">
+        <span>Decoded message</span>
+        <textarea id="decodedOutput" rows="5" readonly placeholder="Decoded output appears here..."></textarea>
+      </label>
+
+      <dl class="stats" id="decodeStats">
+        <div><dt>Hidden tags</dt><dd>0</dd></div>
+        <div><dt>Format</dt><dd>Unknown</dd></div>
+        <div><dt>Encrypted</dt><dd>Unknown</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel subtle" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <ul class="notes-list">
+        <li>This is an educational proof of concept, not an operational secure messaging system.</li>
+        <li>Some platforms normalize text or strip invisible Unicode characters.</li>
+        <li>Encryption uses the browser Web Crypto API with PBKDF2 and AES-GCM.</li>
+      </ul>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
